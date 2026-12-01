@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Keypad from './Keypad';
 import HalloweenDecor from './HalloweenDecor';
 import ThanksgivingDecor from './ThanksgivingDecor';
+import ChristmasDecor from './ChristmasDecor';
+import NewYearDecor from './NewYearDecor';
 import PWAInstaller from './PWAInstaller';
 import { STATUS_META, statusFromAction, fmtClock, fmtDuration, parseRecordTime, todayIso, initials, pstNow, syncClock } from '../lib/time';
 import { prepareAvatar } from '../lib/image';
@@ -91,6 +93,16 @@ const daysUntil = (month: number, day: number): number => {
   return Math.round((target.getTime() - today.getTime()) / 86400000);
 };
 
+// New Year's Day that is coming up (or today, on January 1)
+const daysUntilNewYear = (): number => {
+  const now = pstNow();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const target = new Date(now.getFullYear() + (now.getMonth() === 0 ? 0 : 1), 0, 1);
+  return Math.round((target.getTime() - today.getTime()) / 86400000);
+};
+// The year being celebrated: next year in December, this year in January onward
+const newYear = (): number => pstNow().getFullYear() + (pstNow().getMonth() === 11 ? 1 : 0);
+
 // US Thanksgiving: the fourth Thursday of November
 const thanksgivingDay = (): number => {
   const firstWeekday = new Date(pstNow().getFullYear(), 10, 1).getDay();
@@ -147,6 +159,44 @@ const HOLIDAYS: { [theme: string]: Holiday } = {
       StartBreak: `☕ Break started at ${at}. Back soon!`
     }),
     Decor: ThanksgivingDecor
+  },
+  christmas: {
+    name: 'Christmas',
+    icon: '🎄',
+    hello: 'Merry Christmas,',
+    clockIn: '🎄 Clock in',
+    clockOut: '🎁 Clock out for the day',
+    title: 'Merry Christmas',
+    subtitle: () => {
+      const days = daysUntil(11, 25);
+      return days > 1 ? `${days} days until Christmas 🎄` : days === 1 ? 'Christmas Eve! 🎅' : days === 0 ? 'Merry Christmas! 🎁' : 'Happy holidays from all of us ❄️';
+    },
+    messages: (at, name) => ({
+      ClockIn: `🎄 Clocked in at ${at}. Have a jolly shift, ${name}!`,
+      ClockOut: `🎁 Clocked out at ${at}. Thanks for all you do, ${name}!`,
+      StartLunch: `🍪 Enjoy your lunch, ${name}. Cookies count as a food group!`,
+      StartBreak: `☕ Break started at ${at}. Grab some cocoa!`
+    }),
+    Decor: ChristmasDecor
+  },
+  newyear: {
+    name: 'New Year',
+    icon: '🎆',
+    hello: 'Happy New Year,',
+    clockIn: '🎆 Clock in',
+    clockOut: '🥂 Clock out for the day',
+    get title() { return `Happy New Year ${newYear()}`; },
+    subtitle: () => {
+      const days = daysUntilNewYear();
+      return days > 1 ? `${days} days until ${newYear()} 🎆` : days === 1 ? "It's New Year's Eve! 🥂" : days === 0 ? 'Happy New Year! 🎉' : 'Here’s to a great year ✨';
+    },
+    messages: (at, name) => ({
+      ClockIn: `🎆 Clocked in at ${at}. Here's to a great year, ${name}!`,
+      ClockOut: `🥂 Clocked out at ${at}. Cheers to your hard work, ${name}!`,
+      StartLunch: `🍽️ Enjoy your lunch, ${name}!`,
+      StartBreak: `✨ Break started at ${at}. Back soon!`
+    }),
+    Decor: NewYearDecor
   }
 };
 

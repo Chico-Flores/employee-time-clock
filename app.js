@@ -1435,7 +1435,7 @@ app.post('/admin/test-alert', requireAdmin, async (req, res) => {
 });
 
 // ---------- Settings (holiday theme) ----------
-const THEMES = ['default', 'halloween', 'thanksgiving'];
+const THEMES = ['default', 'halloween', 'thanksgiving', 'christmas', 'newyear'];
 
 app.get('/settings', async (req, res) => {
     try {
