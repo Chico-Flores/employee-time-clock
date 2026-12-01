@@ -8,7 +8,9 @@ import './assets/css/app.css';
 
 type MessageType = 'success' | 'error' | 'warning' | 'info';
 
-const THEME_COLORS: { [theme: string]: string } = { default: '#1e40af', halloween: '#1a0b2e', thanksgiving: '#24100b', christmas: '#071a24', newyear: '#070a1f' };
+const THEME_COLORS: { [theme: string]: string } = { default: '#1e40af', halloween: '#1a0b2e', thanksgiving: '#24100b', christmas: '#071a24', newyear: '#070a1f',
+  valentines: '#3b0a24', stpatricks: '#052e1a', easter: '#2e2152', cincodemayo: '#2a0f3a', july4: '#0a1438'
+};
 const ADMIN_IDLE_LOGOUT_MS = 30 * 60 * 1000;
 
 // Toasts are appended straight to #message-container so any component can raise one

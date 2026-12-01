@@ -20,7 +20,7 @@ const CONFETTI: [number, number, number, number, string][] = [
   [91, 8, 16, -6, '#f472b6'], [96, 6, 13, -14, '#fde68a']
 ];
 
-const Burst: React.FC<{ left: number; top: number; size: number; color: string; delay: number }> = ({ left, top, size, color, delay }) => (
+export const Burst: React.FC<{ left: number; top: number; size: number; color: string; delay: number }> = ({ left, top, size, color, delay }) => (
   <div className="ny-burst" style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDelay: `${delay}s` }}>
     {Array.from({ length: 14 }, (_, i) => (
       <span
