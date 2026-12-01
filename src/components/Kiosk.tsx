@@ -4,6 +4,7 @@ import HalloweenDecor from './HalloweenDecor';
 import ThanksgivingDecor from './ThanksgivingDecor';
 import ChristmasDecor from './ChristmasDecor';
 import NewYearDecor from './NewYearDecor';
+import { ValentinesDecor, StPatricksDecor, EasterDecor, CincoDeMayoDecor, FourthOfJulyDecor } from './SeasonalDecor';
 import PWAInstaller from './PWAInstaller';
 import { STATUS_META, statusFromAction, fmtClock, fmtDuration, parseRecordTime, todayIso, initials, pstNow, syncClock } from '../lib/time';
 import { prepareAvatar } from '../lib/image';
@@ -103,6 +104,32 @@ const daysUntilNewYear = (): number => {
 // The year being celebrated: next year in December, this year in January onward
 const newYear = (): number => pstNow().getFullYear() + (pstNow().getMonth() === 11 ? 1 : 0);
 
+// Days until a holiday's next date: this year's, or next year's once this
+// year's is more than a week past. dateFor gives [month (0-11), day] for a year.
+const daysUntilNext = (dateFor: (year: number) => [number, number]): number => {
+  const now = pstNow();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysTo = (year: number) => {
+    const [m, d] = dateFor(year);
+    return Math.round((new Date(year, m, d).getTime() - today.getTime()) / 86400000);
+  };
+  const days = daysTo(now.getFullYear());
+  return days < -7 ? daysTo(now.getFullYear() + 1) : days;
+};
+
+// Easter Sunday (Western), anonymous Gregorian algorithm
+const easterDate = (y: number): [number, number] => {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return [Math.floor(n / 31) - 1, (n % 31) + 1];
+};
+
+const countdown = (days: number, name: string, icon: string, tomorrow: string, today: string, after: string): string =>
+  days > 1 ? `${days} days until ${name} ${icon}` : days === 1 ? tomorrow : days === 0 ? today : after;
+
 // US Thanksgiving: the fourth Thursday of November
 const thanksgivingDay = (): number => {
   const firstWeekday = new Date(pstNow().getFullYear(), 10, 1).getDay();
@@ -197,6 +224,86 @@ const HOLIDAYS: { [theme: string]: Holiday } = {
       StartBreak: `✨ Break started at ${at}. Back soon!`
     }),
     Decor: NewYearDecor
+  },
+  valentines: {
+    name: 'Valentine’s Day',
+    icon: '💝',
+    hello: 'Happy Valentine’s,',
+    clockIn: '💖 Clock in',
+    clockOut: '💌 Clock out for the day',
+    title: 'Happy Valentine’s Day',
+    subtitle: () => countdown(daysUntilNext(() => [1, 14]), 'Valentine’s Day', '💘', 'Valentine’s Day is tomorrow! 💘', 'Happy Valentine’s Day! 💝', 'Spread the love all year 💕'),
+    messages: (at, name) => ({
+      ClockIn: `💖 Clocked in at ${at}. We love having you on the team, ${name}!`,
+      ClockOut: `💌 Clocked out at ${at}. Thanks for all the heart you put in, ${name}!`,
+      StartLunch: `🍫 Enjoy your lunch, ${name}. Chocolate counts!`,
+      StartBreak: `💕 Break started at ${at}. Back soon!`
+    }),
+    Decor: ValentinesDecor
+  },
+  stpatricks: {
+    name: 'St. Patrick’s Day',
+    icon: '☘️',
+    hello: 'Top o’ the morning,',
+    clockIn: '☘️ Clock in',
+    clockOut: '🌈 Clock out for the day',
+    title: 'Happy St. Patrick’s Day',
+    subtitle: () => countdown(daysUntilNext(() => [2, 17]), 'St. Patrick’s Day', '☘️', 'St. Patrick’s Day is tomorrow! 🍀', 'Happy St. Patrick’s Day! ☘️', 'May your luck last all year 🍀'),
+    messages: (at, name) => ({
+      ClockIn: `☘️ Clocked in at ${at}. Lucky to have you, ${name}!`,
+      ClockOut: `🌈 Clocked out at ${at}. Go find that pot of gold, ${name}!`,
+      StartLunch: `🍀 Enjoy your lunch, ${name}!`,
+      StartBreak: `☘️ Break started at ${at}. Back soon!`
+    }),
+    Decor: StPatricksDecor
+  },
+  easter: {
+    name: 'Easter',
+    icon: '🐣',
+    hello: 'Happy Easter,',
+    clockIn: '🐣 Clock in',
+    clockOut: '🌷 Clock out for the day',
+    title: 'Happy Easter',
+    subtitle: () => countdown(daysUntilNext(easterDate), 'Easter', '🐣', 'Easter is tomorrow! 🐰', 'Happy Easter! 🐣', 'Happy spring! 🌷'),
+    messages: (at, name) => ({
+      ClockIn: `🐣 Clocked in at ${at}. Have an egg-cellent shift, ${name}!`,
+      ClockOut: `🌷 Clocked out at ${at}. Hoppy trails, ${name}!`,
+      StartLunch: `🥕 Enjoy your lunch, ${name}!`,
+      StartBreak: `🐰 Break started at ${at}. Hop back soon!`
+    }),
+    Decor: EasterDecor
+  },
+  cincodemayo: {
+    name: 'Cinco de Mayo',
+    icon: '🌵',
+    hello: '¡Feliz Cinco de Mayo,',
+    clockIn: '🎉 Clock in',
+    clockOut: '🌵 Clock out for the day',
+    title: '¡Feliz Cinco de Mayo!',
+    subtitle: () => countdown(daysUntilNext(() => [4, 5]), 'Cinco de Mayo', '🎉', '¡Mañana es Cinco de Mayo! 🎉', '¡Feliz Cinco de Mayo! 🌮', '¡Gracias por todo! 🌵'),
+    messages: (at, name) => ({
+      ClockIn: `🎉 Clocked in at ${at}. ¡Vamos, ${name}!`,
+      ClockOut: `🌵 Clocked out at ${at}. ¡Gracias, ${name}!`,
+      StartLunch: `🌮 Enjoy your lunch, ${name}. ¡Buen provecho!`,
+      StartBreak: `🎉 Break started at ${at}. Back soon!`
+    }),
+    Decor: CincoDeMayoDecor
+  },
+  july4: {
+    name: 'Fourth of July',
+    icon: '🎇',
+    hello: 'Happy 4th,',
+    clockIn: '🎇 Clock in',
+    clockOut: '⭐ Clock out for the day',
+    title: 'Happy 4th of July',
+    subtitle: () => countdown(daysUntilNext(() => [6, 4]), 'the 4th of July', '🎆', 'The 4th is tomorrow! 🎇', 'Happy 4th of July! 🎆', 'Hope you had a stellar 4th ⭐'),
+    messages: (at, name) => ({
+      ClockIn: `🎇 Clocked in at ${at}. Have a stellar shift, ${name}!`,
+      ClockOut: `⭐ Clocked out at ${at}. Enjoy the fireworks, ${name}!`,
+      StartLunch: `🌭 Enjoy your lunch, ${name}!`,
+      StartBreak: `🎆 Break started at ${at}. Back soon!`
+    }),
+    Decor: FourthOfJulyDecor
   }
 };
 

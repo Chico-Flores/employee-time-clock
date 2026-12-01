@@ -1,6 +1,6 @@
 /* =========================================================================
    PowerHouze Time Clock: kiosk (agent clock-in) + admin portal
-   Themes: html[data-theme="default" | "halloween" | "thanksgiving" | "christmas" | "newyear"], html[data-view="kiosk" | "admin"]
+   Themes: html[data-theme="default" | "halloween" | "thanksgiving" | "christmas" | "newyear" | "valentines" | "stpatricks" | "easter" | "cincodemayo" | "july4"], html[data-view="kiosk" | "admin"]
    ========================================================================= */
 
 :root {
@@ -133,6 +133,92 @@ html[data-theme='newyear'] {
   --a-accent-text: #92400e;
 }
 
+html[data-theme='valentines'] {
+  --k-bg:
+    radial-gradient(circle at 84% 20%, rgba(251, 113, 133, 0.28), transparent 32%),
+    radial-gradient(ellipse at 50% 120%, rgba(236, 72, 153, 0.35), transparent 60%),
+    linear-gradient(180deg, #1f0614 0%, #3b0a24 45%, #5c0f35 78%, #7a1442 100%);
+  --k-muted: rgba(255, 228, 236, 0.8);
+  --k-panel: rgba(40, 6, 24, 0.6);
+  --k-panel-border: rgba(251, 113, 133, 0.32);
+  --k-key: rgba(255, 255, 255, 0.06);
+  --k-key-border: rgba(251, 113, 133, 0.3);
+  --k-key-hover: rgba(244, 63, 94, 0.18);
+  --k-accent-from: #fb7185;
+  --k-accent-to: #e11d48;
+  --k-accent-glow: rgba(244, 63, 94, 0.5);
+  --k-highlight: #fda4af;
+  --a-side: #3b0a24; --a-side-text: #ffe4ec; --a-accent: #e11d48; --a-accent-hover: #be123c; --a-accent-soft: #ffe4e6; --a-accent-text: #9f1239;
+}
+html[data-theme='stpatricks'] {
+  --k-bg:
+    radial-gradient(circle at 82% 18%, rgba(250, 204, 21, 0.16), transparent 30%),
+    radial-gradient(ellipse at 50% 120%, rgba(34, 197, 94, 0.35), transparent 60%),
+    linear-gradient(180deg, #021a10 0%, #052e1a 45%, #0a4024 78%, #0f5130 100%);
+  --k-muted: rgba(220, 252, 231, 0.8);
+  --k-panel: rgba(2, 26, 16, 0.6);
+  --k-panel-border: rgba(74, 222, 128, 0.3);
+  --k-key: rgba(255, 255, 255, 0.06);
+  --k-key-border: rgba(74, 222, 128, 0.28);
+  --k-key-hover: rgba(34, 197, 94, 0.18);
+  --k-accent-from: #22c55e;
+  --k-accent-to: #15803d;
+  --k-accent-glow: rgba(34, 197, 94, 0.5);
+  --k-highlight: #facc15;
+  --a-side: #052e1a; --a-side-text: #dcfce7; --a-accent: #15803d; --a-accent-hover: #166534; --a-accent-soft: #dcfce7; --a-accent-text: #166534;
+}
+html[data-theme='easter'] {
+  --k-bg:
+    radial-gradient(circle at 84% 20%, rgba(253, 230, 138, 0.3), transparent 32%),
+    radial-gradient(ellipse at 50% 120%, rgba(134, 239, 172, 0.3), transparent 60%),
+    linear-gradient(180deg, #1e1b4b 0%, #2e2152 40%, #4c2a6b 72%, #6b3a7a 100%);
+  --k-muted: rgba(250, 232, 255, 0.82);
+  --k-panel: rgba(30, 20, 60, 0.6);
+  --k-panel-border: rgba(196, 181, 253, 0.35);
+  --k-key: rgba(255, 255, 255, 0.07);
+  --k-key-border: rgba(196, 181, 253, 0.3);
+  --k-key-hover: rgba(244, 114, 182, 0.18);
+  --k-accent-from: #f472b6;
+  --k-accent-to: #a855f7;
+  --k-accent-glow: rgba(236, 72, 153, 0.45);
+  --k-highlight: #fde68a;
+  --a-side: #2e2152; --a-side-text: #f3e8ff; --a-accent: #9333ea; --a-accent-hover: #7e22ce; --a-accent-soft: #f3e8ff; --a-accent-text: #6b21a8;
+}
+html[data-theme='cincodemayo'] {
+  --k-bg:
+    radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.2), transparent 35%),
+    radial-gradient(ellipse at 50% 120%, rgba(249, 115, 22, 0.35), transparent 60%),
+    linear-gradient(180deg, #1a0826 0%, #2a0f3a 45%, #4a1440 78%, #6b1d3a 100%);
+  --k-muted: rgba(254, 243, 199, 0.82);
+  --k-panel: rgba(26, 8, 38, 0.6);
+  --k-panel-border: rgba(249, 115, 22, 0.32);
+  --k-key: rgba(255, 255, 255, 0.06);
+  --k-key-border: rgba(236, 72, 153, 0.28);
+  --k-key-hover: rgba(249, 115, 22, 0.18);
+  --k-accent-from: #22c55e;
+  --k-accent-to: #15803d;
+  --k-accent-glow: rgba(34, 197, 94, 0.45);
+  --k-highlight: #facc15;
+  --a-side: #2a0f3a; --a-side-text: #fdf2f8; --a-accent: #db2777; --a-accent-hover: #be185d; --a-accent-soft: #fce7f3; --a-accent-text: #9d174d;
+}
+html[data-theme='july4'] {
+  --k-bg:
+    radial-gradient(circle at 20% 15%, rgba(239, 68, 68, 0.16), transparent 35%),
+    radial-gradient(ellipse at 50% 120%, rgba(59, 130, 246, 0.3), transparent 60%),
+    linear-gradient(180deg, #030712 0%, #0a1438 45%, #13205a 78%, #1c2a6e 100%);
+  --k-muted: rgba(224, 231, 255, 0.82);
+  --k-panel: rgba(5, 10, 35, 0.6);
+  --k-panel-border: rgba(248, 113, 113, 0.32);
+  --k-key: rgba(255, 255, 255, 0.06);
+  --k-key-border: rgba(147, 197, 253, 0.28);
+  --k-key-hover: rgba(239, 68, 68, 0.18);
+  --k-accent-from: #ef4444;
+  --k-accent-to: #b91c1c;
+  --k-accent-glow: rgba(239, 68, 68, 0.5);
+  --k-highlight: #93c5fd;
+  --a-side: #0a1438; --a-side-text: #e0e7ff; --a-accent: #1d4ed8; --a-accent-hover: #1e40af; --a-accent-soft: #dbeafe; --a-accent-text: #1e3a8a;
+}
+
 /* overflow-x: clip (not hidden) so position: sticky keeps working for the admin sidebar */
 html, body { font-family: var(--font); height: auto; min-height: 100%; overflow-x: clip; }
 html[data-view='kiosk'] body { background: #0b1f5c; color: var(--k-text); }
@@ -140,6 +226,11 @@ html[data-view='kiosk'][data-theme='halloween'] body { background: #0a0418; }
 html[data-view='kiosk'][data-theme='thanksgiving'] body { background: #24100b; }
 html[data-view='kiosk'][data-theme='christmas'] body { background: #050f1a; }
 html[data-view='kiosk'][data-theme='newyear'] body { background: #04050f; }
+html[data-view='kiosk'][data-theme='valentines'] body { background: #1f0614; }
+html[data-view='kiosk'][data-theme='stpatricks'] body { background: #021a10; }
+html[data-view='kiosk'][data-theme='easter'] body { background: #1e1b4b; }
+html[data-view='kiosk'][data-theme='cincodemayo'] body { background: #1a0826; }
+html[data-view='kiosk'][data-theme='july4'] body { background: #030712; }
 html[data-view='admin'] body { background: var(--a-bg); color: var(--a-text); }
 button { font-family: inherit; }
 
@@ -195,6 +286,11 @@ html[data-theme='newyear'][data-view='kiosk'] .toast {
   border: 1px solid rgba(251, 191, 36, 0.35);
   border-left-width: 5px;
 }
+html[data-theme='valentines'][data-view='kiosk'] .toast { background: #3b0a24; color: #ffe4ec; border: 1px solid rgba(251, 113, 133, 0.35); border-left-width: 5px; }
+html[data-theme='stpatricks'][data-view='kiosk'] .toast { background: #052e1a; color: #dcfce7; border: 1px solid rgba(74, 222, 128, 0.35); border-left-width: 5px; }
+html[data-theme='easter'][data-view='kiosk'] .toast { background: #2e2152; color: #faf5ff; border: 1px solid rgba(196, 181, 253, 0.35); border-left-width: 5px; }
+html[data-theme='cincodemayo'][data-view='kiosk'] .toast { background: #2a0f3a; color: #fef3c7; border: 1px solid rgba(249, 115, 22, 0.35); border-left-width: 5px; }
+html[data-theme='july4'][data-view='kiosk'] .toast { background: #0a1438; color: #e0e7ff; border: 1px solid rgba(248, 113, 113, 0.35); border-left-width: 5px; }
 html[data-theme='thanksgiving'][data-view='kiosk'] .toast {
   background: #2e140b;
   color: #fef3c7;
@@ -530,6 +626,11 @@ html[data-theme='halloween'] .it-picker { background: #1c0b30; }
 html[data-theme='thanksgiving'] .it-picker { background: #2e140b; }
 html[data-theme='christmas'] .it-picker { background: #0a2233; }
 html[data-theme='newyear'] .it-picker { background: #0f1236; }
+html[data-theme='valentines'] .it-picker { background: #3b0a24; }
+html[data-theme='stpatricks'] .it-picker { background: #052e1a; }
+html[data-theme='easter'] .it-picker { background: #2e2152; }
+html[data-theme='cincodemayo'] .it-picker { background: #2a0f3a; }
+html[data-theme='july4'] .it-picker { background: #0a1438; }
 .it-picker h3 { font-size: 22px; font-weight: 800; }
 .it-picker p { color: var(--k-muted); margin-top: -8px; }
 .it-reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -793,6 +894,71 @@ html[data-theme='newyear'] .kiosk-primary { color: #1c1205; }
   50% { transform: translate(-20px, 50vh) rotate(360deg); }
   100% { transform: translate(14px, calc(100vh + 40px)) rotate(720deg); }
 }
+
+/* ------------------------------------------------- Seasonal holidays */
+.seasonal-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sd-fall { position: absolute; top: -60px; display: block; animation: leaf-fall linear infinite; opacity: 0.9; }
+.sd-rise { position: absolute; bottom: -60px; display: block; animation: float-up linear infinite; opacity: 0; }
+.sd-sway { display: block; animation: leaf-sway ease-in-out infinite alternate; }
+.sd-fall svg, .sd-rise svg { display: block; width: 100%; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3)); }
+.sd-corner { position: absolute; bottom: 10px; width: clamp(100px, 11vw, 160px); filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.4)); }
+.sd-corner-left { left: 2%; }
+.sd-corner-right { right: 2%; }
+.sd-glow-heart { position: absolute; top: 150px; right: 6%; width: clamp(90px, 10vw, 140px); filter: drop-shadow(0 0 30px rgba(251, 113, 133, 0.7)); animation: heartbeat 1.6s ease-in-out infinite; }
+.sd-glow-heart svg { display: block; width: 100%; }
+.sp-rainbow { position: absolute; top: 140px; right: 3%; width: clamp(160px, 18vw, 260px); opacity: 0.55; filter: blur(0.5px); }
+.sp-clover { width: clamp(80px, 8vw, 120px); transform: rotate(-12deg); }
+.sp-clover svg { display: block; width: 100%; }
+.ed-sun {
+  position: absolute; top: 150px; right: 6%; width: clamp(80px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbeb, #fde68a 55%, #fbbf24 100%);
+  box-shadow: 0 0 60px 20px rgba(253, 230, 138, 0.3);
+}
+.ed-grass { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(60px, 10vh, 110px); }
+.ed-bunny { width: clamp(80px, 8vw, 120px); animation: turkey-bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+/* Banners hang between the logo and the clock so the time stays readable */
+.cm-picado { position: absolute; top: 0; left: 24%; width: 52%; height: clamp(56px, 8vh, 90px); }
+.cm-flag { animation: flag-sway 3s ease-in-out infinite alternate; transform-box: view-box; }
+.cm-cactus-small { width: clamp(80px, 8vw, 120px); }
+.jf-bunting { position: absolute; top: 0; left: 24%; width: 52%; height: clamp(44px, 7vh, 80px); }
+
+html[data-theme='valentines'] .kiosk-holiday-title,
+html[data-theme='easter'] .kiosk-holiday-title {
+  font-family: 'Pacifico', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.5;
+  padding-bottom: 6px;
+  letter-spacing: 0.01em;
+  animation: none;
+}
+html[data-theme='valentines'] .kiosk-holiday-sub,
+html[data-theme='easter'] .kiosk-holiday-sub { margin-top: 8px; }
+html[data-theme='valentines'] .kiosk-holiday-title { color: #ffe4e6; text-shadow: 0 0 22px rgba(244, 63, 94, 0.7), 0 3px 0 #9f1239; }
+html[data-theme='easter'] .kiosk-holiday-title { color: #fdf4ff; text-shadow: 0 0 22px rgba(236, 72, 153, 0.55), 0 3px 0 #7e22ce; }
+html[data-theme='stpatricks'] .kiosk-holiday-title,
+html[data-theme='cincodemayo'] .kiosk-holiday-title,
+html[data-theme='july4'] .kiosk-holiday-title {
+  font-family: 'Luckiest Guy', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  animation: none;
+}
+html[data-theme='stpatricks'] .kiosk-holiday-title { color: #86efac; text-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 4px 0 #14532d; }
+html[data-theme='cincodemayo'] .kiosk-holiday-title { color: #fde047; text-shadow: 0 0 20px rgba(236, 72, 153, 0.6), 0 4px 0 #be185d; }
+html[data-theme='july4'] .kiosk-holiday-title { color: #f8fafc; text-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 3px 4px 0 #b91c1c; }
+html[data-theme='valentines'] .pin-box.filled, html[data-theme='easter'] .pin-box.filled { color: #fbcfe8; text-shadow: 0 0 12px rgba(236, 72, 153, 0.9); }
+html[data-theme='stpatricks'] .pin-box.filled, html[data-theme='cincodemayo'] .pin-box.filled { color: #fde047; text-shadow: 0 0 12px rgba(250, 204, 21, 0.9); }
+html[data-theme='july4'] .pin-box.filled { color: #bfdbfe; text-shadow: 0 0 12px rgba(96, 165, 250, 0.9); }
+
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(calc(-100vh - 120px)) rotate(8deg); opacity: 0; }
+}
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+@keyframes flag-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 
 @keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
 @keyframes pulse-border { 50% { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12); } }
@@ -1209,6 +1375,16 @@ html[data-theme='newyear'] .kiosk-primary { color: #1c1205; }
     linear-gradient(180deg, #04050f, #17134a 75%, #211457);
 }
 .theme-preview-newyear .theme-preview-keys i { border-color: rgba(251, 191, 36, 0.5); }
+.theme-preview-valentines { background: radial-gradient(circle at 80% 30%, rgba(251, 113, 133, 0.7) 0 9%, transparent 26%), linear-gradient(180deg, #1f0614, #5c0f35 75%, #7a1442); }
+.theme-preview-valentines .theme-preview-keys i { border-color: rgba(251, 113, 133, 0.5); }
+.theme-preview-stpatricks { background: radial-gradient(circle at 80% 30%, rgba(250, 204, 21, 0.45) 0 6%, transparent 24%), linear-gradient(180deg, #021a10, #0a4024 75%, #0f5130); }
+.theme-preview-stpatricks .theme-preview-keys i { border-color: rgba(74, 222, 128, 0.5); }
+.theme-preview-easter { background: radial-gradient(circle at 80% 30%, #fde68a 0 10%, rgba(253, 230, 138, 0.3) 11%, transparent 26%), linear-gradient(180deg, #1e1b4b, #4c2a6b 70%, #6b3a7a); }
+.theme-preview-easter .theme-preview-keys i { border-color: rgba(196, 181, 253, 0.55); }
+.theme-preview-cincodemayo { background: repeating-linear-gradient(90deg, #ec4899 0 20px, #f97316 20px 40px, #facc15 40px 60px, #22c55e 60px 80px, #06b6d4 80px 100px) top / 100% 16px no-repeat, linear-gradient(180deg, #1a0826, #4a1440 75%, #6b1d3a); }
+.theme-preview-cincodemayo .theme-preview-keys i { border-color: rgba(249, 115, 22, 0.5); }
+.theme-preview-july4 { background: radial-gradient(circle at 78% 30%, rgba(239, 68, 68, 0.5) 0 4%, transparent 20%), radial-gradient(circle at 25% 25%, rgba(96, 165, 250, 0.5) 0 3%, transparent 18%), linear-gradient(180deg, #030712, #13205a 75%, #1c2a6e); }
+.theme-preview-july4 .theme-preview-keys i { border-color: rgba(147, 197, 253, 0.5); }
 .theme-preview-soon { background: repeating-linear-gradient(45deg, #f8fafc 0 10px, #f1f5f9 10px 20px); }
 .theme-preview-emoji { position: absolute; left: 14px; bottom: 10px; font-size: 26px; }
 .theme-preview-keys { display: grid; grid-template-columns: repeat(3, 22px); gap: 6px; }
@@ -1271,6 +1447,8 @@ html[data-theme='newyear'] .kiosk-primary { color: #1c1205; }
   .keypad { grid-template-columns: repeat(3, minmax(72px, 92px)); }
   .hd-ghost, .td-turkey, .td-wheat { display: none; }
   .cd-gifts { width: 90px; }
+  .cm-picado, .jf-bunting { left: 0; width: 100%; height: 40px; opacity: 0.6; }
+  .sd-corner { width: 84px; }
   .cd-tree { width: 100px; }
 
   .admin { grid-template-columns: 1fr; }
@@ -1306,7 +1484,7 @@ html[data-theme='newyear'] .kiosk-primary { color: #1c1205; }
   .keypad-key { height: 68px; font-size: 28px; border-radius: 20px; }
   .hd-web, .hd-spider { display: none; }
   .hd-moon, .td-sun { top: 10px; right: 10px; width: 54px; }
-  .cd-moon { display: none; }
+  .cd-moon, .sd-glow-heart, .sp-rainbow, .ed-sun { display: none; }
   .cd-lights { height: 40px; }
   .hd-bat-1 { top: 30%; }
   .admin-nav-item span { display: none; }

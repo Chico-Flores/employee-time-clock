@@ -32,6 +32,36 @@ const THEMES = [
     name: 'New Year',
     text: 'Midnight fireworks, gold confetti, a city skyline and a countdown to January 1.',
     preview: 'theme-preview-newyear'
+  },
+  {
+    key: 'valentines',
+    name: 'Valentine’s Day',
+    text: 'Rosy night, floating hearts, roses and a love letter, with a countdown to February 14.',
+    preview: 'theme-preview-valentines'
+  },
+  {
+    key: 'stpatricks',
+    name: 'St. Patrick’s Day',
+    text: 'Falling shamrocks, a rainbow and a pot of gold, with a countdown to March 17.',
+    preview: 'theme-preview-stpatricks'
+  },
+  {
+    key: 'easter',
+    name: 'Easter',
+    text: 'Spring twilight, drifting petals, painted eggs and a bunny, with a countdown to Easter Sunday.',
+    preview: 'theme-preview-easter'
+  },
+  {
+    key: 'cincodemayo',
+    name: 'Cinco de Mayo',
+    text: 'Papel picado banners, fiesta confetti and cacti, with a countdown to May 5.',
+    preview: 'theme-preview-cincodemayo'
+  },
+  {
+    key: 'july4',
+    name: 'Fourth of July',
+    text: 'Red, white and blue bunting, fireworks and falling stars, with a countdown to July 4.',
+    preview: 'theme-preview-july4'
   }
 ];
 
@@ -202,6 +232,11 @@ const SettingsView: React.FC<SettingsViewProps> = ({ theme, onThemeChange, showM
                 {t.key === 'thanksgiving' && <span className="theme-preview-emoji">🦃🍂</span>}
                 {t.key === 'christmas' && <span className="theme-preview-emoji">🎄🎁</span>}
                 {t.key === 'newyear' && <span className="theme-preview-emoji">🎆🥂</span>}
+                {t.key === 'valentines' && <span className="theme-preview-emoji">💝🌹</span>}
+                {t.key === 'stpatricks' && <span className="theme-preview-emoji">☘️🌈</span>}
+                {t.key === 'easter' && <span className="theme-preview-emoji">🐣🌷</span>}
+                {t.key === 'cincodemayo' && <span className="theme-preview-emoji">🌵🎉</span>}
+                {t.key === 'july4' && <span className="theme-preview-emoji">🎇⭐</span>}
                 <span className="theme-preview-keys"><i /><i /><i /><i /><i /><i /></span>
               </span>
               <span className="theme-card-body">
@@ -215,10 +250,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ theme, onThemeChange, showM
             </button>
           ))}
           <div className="theme-card theme-card-soon">
-            <span className="theme-preview theme-preview-soon">💝🐣</span>
+            <span className="theme-preview theme-preview-soon">🎂🎊</span>
             <span className="theme-card-body">
               <span className="theme-card-title">More holidays</span>
-              <span className="muted small">Valentine’s Day, Easter and more can be added the same way.</span>
+              <span className="muted small">Want another holiday or a company event? It can be added the same way.</span>
             </span>
           </div>
         </div>
