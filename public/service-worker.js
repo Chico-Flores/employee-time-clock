@@ -1,4 +1,4 @@
-const CACHE_NAME = 'timeclock-v9';
+const CACHE_NAME = 'timeclock-v10';
 const urlsToCache = [
   '/',
   '/index.html',
